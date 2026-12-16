@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "beem-energy"
+dynamic = ["version"]
+description = "Async Python client for the Beem Energy API"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENCE"]
+authors = [{name = "CharlesP44"}]
+keywords = ["beem", "energy", "battery", "solar", "api"]
+dependencies = ["aiohttp>=3.9", "aiomqtt>=2.0"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Framework :: AsyncIO",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/CharlesP44/pybeem"
+Repository = "https://github.com/CharlesP44/pybeem"
+Issues = "https://github.com/CharlesP44/pybeem/issues"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_unused_ignores = true
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.package-data]
+beem_energy = ["py.typed"]
+
+[tool.setuptools.dynamic]
+version = {attr = "beem_energy.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["beem_energy*"]

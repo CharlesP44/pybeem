@@ -1,0 +1,2 @@
+include LICENCE README.md CHANGELOG.md
+recursive-include library_tests *.py
